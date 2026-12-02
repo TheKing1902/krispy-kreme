@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Pedido Confirmado - Krispy Kreme</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --kk-red: #C8102E;
+            --kk-green: #046A38;
+            --kk-white: #FFFFFF;
+            --kk-gray: #f4f4f4;
+            --kk-dark: #333333;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdf2f4 0%, #e8f5e9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--kk-dark);
+        }
+
+        .folio-page {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            max-width: 520px;
+            width: 100%;
+            padding: 40px 30px;
+            text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+
+        .check-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--kk-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 44px;
+            color: white;
+            animation: bounce 1.2s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to   { transform: translateY(-6px); }
+        }
+
+        .title {
+            font-size: clamp(22px, 5vw, 28px);
+            font-weight: 800;
+            color: var(--kk-green);
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .folio-label {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .folio-big {
+            font-size: clamp(40px, 12vw, 64px);
+            font-weight: 800;
+            color: var(--kk-red);
+            letter-spacing: 4px;
+            background: #fdf2f4;
+            border: 3px dashed var(--kk-red);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+            word-break: break-all;
+        }
+
+        .order-details {
+            background: var(--kk-gray);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: left;
+            margin-bottom: 24px;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        .order-details h4 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 13px;
+        }
+        .order-item:last-child { border-bottom: none; }
+
+        .order-item small {
+            display: block;
+            color: #888;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            font-size: 16px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid var(--kk-green);
+            color: var(--kk-green);
+        }
+
+        .btn-return {
+            background: var(--kk-red);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            min-height: 52px;
+            transition: transform 0.2s, background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-return:hover {
+            background: #a00d25;
+            transform: scale(1.03);
+        }
+
+        .note {
+            font-size: 12px;
+            color: #999;
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="folio-page">
+        <div class="check-icon">✓</div>
+        <h1 class="title">¡Pedido Confirmado!</h1>
+        <p class="subtitle">Guarda este folio para recoger tu pedido</p>
+
+        <div class="folio-label">Tu folio</div>
+        <div class="folio-big" id="folio-display">---</div>
+
+        <div class="order-details" id="order-details" style="display:none;">
+            <h4>Resumen del pedido</h4>
+            <div id="order-items"></div>
+            <div class="order-total">
+                <span>Total</span>
+                <span id="order-total">$0.00</span>
+            </div>
+        </div>
+
+        <a href="index.html" class="btn-return">Volver al menú</a>
+
+        <p class="note">Muestra este folio en caja para recibir tu pedido.<br>
+        Al volver al menú, tu carrito se habrá reiniciado.</p>
+    </div>
+
+    <script>
+        // 1) Leer folio desde la URL (?code=K-1234)
+        const params = new URLSearchParams(window.location.search);
+        const folioFromUrl = params.get('code');
+
+        // 2) Intentar leer el pedido completo desde sessionStorage
+        let order = null;
+        try {
+            const raw = sessionStorage.getItem('kk_last_order');
+            if (raw) order = JSON.parse(raw);
+        } catch (e) {
+            console.warn('No se pudo leer sessionStorage', e);
+        }
+
+        // 3) Mostrar folio (prioriza el de la URL, luego el de sessionStorage)
+        const folioFinal = folioFromUrl || (order && order.folio) || 'SIN-FOLIO';
+        document.getElementById('folio-display').innerText = folioFinal;
+
+        // 4) Si hay detalle del pedido, mostrarlo
+        if (order && order.items && order.items.length) {
+            const details = document.getElementById('order-details');
+            const itemsDiv = document.getElementById('order-items');
+            const totalSpan = document.getElementById('order-total');
+
+            itemsDiv.innerHTML = order.items.map(i => `
+                <div class="order-item">
+                    <div>
+                        <strong>${i.name}</strong>
+                        <small>${i.extras.length ? i.extras.join(', ') : 'Sin extras'}</small>
+                    </div>
+                    <div style="white-space:nowrap; font-weight:600;">$${i.price.toFixed(2)}</div>
+                </div>
+            `).join('');
+
+            totalSpan.innerText = `$${order.total.toFixed(2)}`;
+            details.style.display = 'block';
+
+            // Limpiamos sessionStorage para que un siguiente pedido empiece limpio
+            // (el folio ya está guardado en la URL y visible en pantalla)
+            try { sessionStorage.removeItem('kk_last_order'); } catch (e) {}
+        }
+    </script>
+</body>
+</html>
